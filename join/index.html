@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chia Chia - Lời mời vào nhóm</title>
+<style>
+  body{font:17px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;max-width:480px;margin:0 auto;padding:48px 24px;text-align:center;color:#111;background:#fff}
+  h1{font-size:34px;margin:0 0 4px} .code{font:700 34px ui-monospace,Menlo,monospace;letter-spacing:4px;background:#f2f2ee;border-radius:16px;padding:14px;margin:18px 0}
+  a.btn{display:block;background:#e0ff87;color:#111;font-weight:700;text-decoration:none;border-radius:999px;padding:16px;margin:12px 0}
+  a.alt{background:#f2f2ee} .muted{color:#666;font-size:14px}
+  @media (prefers-color-scheme:dark){body{background:#111;color:#eee}.code,a.alt{background:#222;color:#eee}.muted{color:#aaa}}
+</style>
+</head>
+<body>
+<h1>Chia Chia</h1>
+<p>Bạn được mời vào một nhóm chia tiền.</p>
+<div class="code" id="code">------</div>
+<a class="btn" id="open" href="#">Mở trong Chia Chia</a>
+<a class="btn alt" id="install" href="#" hidden>Chưa có app? Cài qua TestFlight</a>
+<p class="muted">Nếu app không tự mở, hãy cài app rồi mở Chia Chia, chọn Nhóm → + → Vào nhóm bằng mã và nhập mã ở trên.</p>
+<script>
+  // Điền link TestFlight công khai vào đây (để trống thì ẩn nút cài).
+  var INSTALL_URL = "";
+  var code = (new URLSearchParams(location.search).get("code") || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
+  document.getElementById("code").textContent = code || "------";
+  var open = document.getElementById("open");
+  if (code) {
+    open.href = "chiachia://join/" + code;
+    setTimeout(function () { location.href = open.href; }, 400);
+  } else { open.hidden = true; }
+  if (INSTALL_URL) { var i = document.getElementById("install"); i.href = INSTALL_URL; i.hidden = false; }
+</script>
+</body>
+</html>
